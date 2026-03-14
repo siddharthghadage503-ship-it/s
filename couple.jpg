@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Sanskruti ❤️</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      position:relative;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+        url("couple.jpg") no-repeat center center/cover;
+      color:white;
+      text-align:center;
+    }
+
+    .glow-overlay{
+      position:fixed;
+      inset:0;
+      background:radial-gradient(circle, rgba(255,105,180,0.25), transparent 60%);
+      animation:openGlow 2.5s ease-out forwards;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    @keyframes openGlow{
+      0%{
+        opacity:0;
+        transform:scale(0.8);
+      }
+      40%{
+        opacity:1;
+        transform:scale(1.2);
+      }
+      100%{
+        opacity:0;
+        transform:scale(1.6);
+      }
+    }
+
+    .container{
+      position:relative;
+      z-index:3;
+      width:90%;
+      max-width:500px;
+      padding:35px 25px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.10);
+      backdrop-filter:blur(10px);
+      box-shadow:0 0 25px rgba(255,105,180,0.5);
+      display:none;
+      animation:fadeIn 1.5s ease forwards, pulseGlow 2s infinite alternate;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px) scale(0.95);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pulseGlow{
+      from{
+        box-shadow:0 0 20px rgba(255,105,180,0.4);
+      }
+      to{
+        box-shadow:0 0 45px rgba(255,20,147,0.9);
+      }
+    }
+
+    #intro{
+      position:absolute;
+      z-index:4;
+      font-size:32px;
+      font-weight:bold;
+      width:90%;
+      max-width:700px;
+      text-shadow:0 0 10px rgba(255,255,255,0.7);
+      animation:softBlink 1.5s infinite alternate;
+    }
+
+    @keyframes softBlink{
+      from{opacity:0.8;}
+      to{opacity:1;}
+    }
+
+    .photo{
+      width:220px;
+      max-width:80%;
+      border-radius:20px;
+      margin-bottom:20px;
+      box-shadow:0 0 25px rgba(255,255,255,0.7);
+      border:3px solid rgba(255,255,255,0.7);
+    }
+
+    h1{
+      font-size:34px;
+      margin-bottom:15px;
+      color:#ffd6e7;
+      text-shadow:0 0 10px rgba(255,105,180,0.8);
+    }
+
+    p{
+      font-size:20px;
+      line-height:1.6;
+      margin:8px 0;
+    }
+
+    h3{
+      margin-top:18px;
+      font-size:24px;
+      color:#fff0f5;
+    }
+
+    .buttons{
+      margin-top:25px;
+      position:relative;
+      min-height:80px;
+    }
+
+    button{
+      padding:12px 26px;
+      font-size:18px;
+      border:none;
+      border-radius:30px;
+      cursor:pointer;
+      margin:10px;
+      transition:0.3s;
+      font-weight:bold;
+      box-shadow:0 0 15px rgba(255,255,255,0.25);
+    }
+
+    #yes{
+      background:#00e676;
+      color:#111;
+    }
+
+    #yes:hover{
+      transform:scale(1.08);
+    }
+
+    #no{
+      background:#ff5252;
+      color:white;
+      position:absolute;
+    }
+
+    .heart{
+      position:absolute;
+      bottom:-50px;
+      color:#ff7aa2;
+      animation:floatUp linear forwards;
+      pointer-events:none;
+      z-index:2;
+      text-shadow:0 0 10px rgba(255,255,255,0.5);
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-110vh) scale(1.8);
+        opacity:0;
+      }
+    }
+
+    .tap-note{
+      margin-top:16px;
+      font-size:14px;
+      color:#ffe4ec;
+      opacity:0.9;
+    }
+
+    .music-btn{
+      margin-top:16px;
+      background:#ff80ab;
+      color:white;
+    }
+
+    .music-btn:hover{
+      transform:scale(1.06);
+    }
+
+    .final-message{
+      position:relative;
+      z-index:5;
+      font-size:42px;
+      line-height:1.6;
+      color:white;
+      text-shadow:0 0 15px rgba(255,105,180,1);
+      padding:20px;
+      animation:fadeIn 1s ease forwards;
+    }
+
+    @media (max-width:600px){
+      #intro{
+        font-size:24px;
+      }
+
+      h1{
+        font-size:28px;
+      }
+
+      p{
+        font-size:18px;
+      }
+
+      h3{
+        font-size:22px;
+      }
+
+      .container{
+        padding:28px 18px;
+      }
+
+      .photo{
+        width:180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow-overlay"></div>
+
+  <div id="intro"></div>
+
+  <div class="container" id="main">
+    <img src="photo.jpg" alt="Love" class="photo">
+
+    <h1>Sanskruti ❤️</h1>
+    <p>I promise to love you forever.</p>
+    <p>Will you be a part of my life?</p>
+    <p>You are the most special person in my world.</p>
+    <h3>– Siddhesh</h3>
+
+    <div class="buttons">
+      <button id="yes" onclick="accepted()">Yes ❤️</button>
+      <button id="no" onmouseover="moveButton()" ontouchstart="moveButton()">No 😅</button>
+    </div>
+
+    <button class="music-btn" onclick="playMusic()">🎵 Tap to Play Song</button>
+    <div class="tap-note">On some phones, music starts only after one tap.</div>
+  </div>
+
+  <audio id="bgmusic" loop>
+    <source src="Dooron Dooron (Official Video) - Paresh Pahuja Feat. Harleen Sethi _ Shiv _ Meghdeep _ Vaibhav.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const text = "Sanskruti... I have something to tell you ❤️";
+    let i = 0;
+
+    function typing(){
+      if(i < text.length){
+        document.getElementById("intro").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 80);
+      } else {
+        setTimeout(() => {
+          document.getElementById("intro").style.display = "none";
+          document.getElementById("main").style.display = "block";
+        }, 1200);
+      }
+    }
+
+    typing();
+
+    function playMusic(){
+      const music = document.getElementById("bgmusic");
+      music.play().catch(() => {});
+    }
+
+    document.body.addEventListener("click", function(){
+      const music = document.getElementById("bgmusic");
+      if(music.paused){
+        music.play().catch(() => {});
+      }
+    }, { once:false });
+
+    window.addEventListener("load", function(){
+      const music = document.getElementById("bgmusic");
+      music.play().catch(() => {});
+    });
+
+    function accepted(){
+      document.body.innerHTML = `
+        <div class="glow-overlay"></div>
+        <div class="final-message">
+          💖 Sanskruti ❤️ Siddhesh 💖<br>
+          You made me the happiest person alive!<br>
+          Forever starts now ✨
+        </div>
+      `;
+    }
+
+    function moveButton(){
+      const btn = document.getElementById("no");
+      const maxX = window.innerWidth - btn.offsetWidth - 20;
+      const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }, 300);
+  </script>
+
+</body>
+</html>
